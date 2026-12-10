@@ -58,6 +58,10 @@ Language direction follows the language: English content and technical values ar
 
 This is a portfolio and learning project. Use the included fictional records; the app is not intended for real patient data or clinical use.
 
+### Roadmap
+
+Planned improvements are tracked in [ROADMAP.md](ROADMAP.md); the Persian version is [ROADMAP_FA.md](ROADMAP_FA.md).
+
 ---
 
 ## فارسی
