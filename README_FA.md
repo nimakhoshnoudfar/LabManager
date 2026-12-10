@@ -8,6 +8,8 @@
 
 LabManager یک نمونهٔ آموزشی برای ثبت مراجع، نمونه‌های آزمایشگاهی و نتایج است. برنامه با Python، Flask و SQLite اجرا می‌شود و رابط فارسی آن راست‌به‌چپ است.
 
+![پیشخوان فارسی LabManager](https://github.com/user-attachments/assets/5b3906cc-8c47-41a6-a1d1-cdc3419b7d65)
+
 ## پیش‌نیاز
 
 - Python 3 روی ویندوز نصب باشد.
