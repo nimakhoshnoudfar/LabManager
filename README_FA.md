@@ -1,5 +1,7 @@
 # راهنمای فارسی LabManager
 
+[![آزمون‌ها](https://github.com/nimakhoshnoudfar/LabManager/actions/workflows/tests.yml/badge.svg)](https://github.com/nimakhoshnoudfar/LabManager/actions/workflows/tests.yml)
+
 [بخش انگلیسی](README.md#english) | **راهنمای فارسی**
 
 LabManager یک نمونهٔ آموزشی برای ثبت مراجع، نمونه‌های آزمایشگاهی و نتایج است. برنامه با Python، Flask و SQLite اجرا می‌شود و رابط فارسی آن راست‌به‌چپ است.
@@ -31,6 +33,16 @@ py -3 -m venv .venv
 ~~~
 
 بعد در مرورگر نشانی [http://127.0.0.1:5000](http://127.0.0.1:5000) را باز کن.
+
+## اجرای آزمون‌ها
+
+پس از نصب وابستگی‌ها، آزمون‌های خودکار را از پوشهٔ پروژه اجرا کن:
+
+~~~powershell
+.venv/Scripts/python.exe -m unittest discover -s tests -v
+~~~
+
+GitHub Actions همین آزمون‌ها را پس از هر push و برای pull request اجرا می‌کند.
 
 ## اطلاعات برنامه
 

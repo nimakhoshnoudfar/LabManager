@@ -4,7 +4,7 @@ import os
 import secrets
 import sqlite3
 
-from flask import Flask, flash, redirect, render_template, request, url_for
+from flask import Flask, flash, g, redirect, render_template, request, url_for
 
 BASE_DIR = Path(__file__).resolve().parent
 INSTANCE_DIR = BASE_DIR / "instance"
@@ -16,13 +16,27 @@ app.config["SECRET_KEY"] = os.environ.get("LABMANAGER_SECRET_KEY") or secrets.to
 
 
 def get_db():
-    db = sqlite3.connect(DATABASE)
-    db.row_factory = sqlite3.Row
-    db.execute("PRAGMA foreign_keys = ON")
-    return db
+    if "db" not in g:
+        db = sqlite3.connect(DATABASE)
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys = ON")
+        g.db = db
+    return g.db
+
+
+@app.teardown_appcontext
+def close_db(error=None):
+    db = g.pop("db", None)
+    if db is not None:
+        db.close()
 
 
 def initialize_database():
+    with app.app_context():
+        _initialize_database_schema()
+
+
+def _initialize_database_schema():
     with get_db() as db:
         db.executescript("""
             CREATE TABLE IF NOT EXISTS patients (

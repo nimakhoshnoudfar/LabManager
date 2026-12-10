@@ -1,5 +1,7 @@
 # LabManager
 
+[![Tests](https://github.com/nimakhoshnoudfar/LabManager/actions/workflows/tests.yml/badge.svg)](https://github.com/nimakhoshnoudfar/LabManager/actions/workflows/tests.yml)
+
 **English | [فارسی](#فارسی) | [راهنمای فارسی کامل](README_FA.md)**
 
 ## English
@@ -31,6 +33,16 @@ py -3 -m venv .venv
 ~~~
 
 On macOS or Linux, use <code>python3 -m venv .venv</code>, then <code>.venv/bin/python -m pip install -r requirements.txt</code> and <code>.venv/bin/python app.py</code>.
+
+### Run tests
+
+After installing the requirements, run the automated checks with:
+
+~~~powershell
+.venv/Scripts/python.exe -m unittest discover -s tests -v
+~~~
+
+GitHub Actions runs the same test suite on pushes and pull requests.
 
 ### Data and configuration
 
@@ -77,6 +89,16 @@ py -3 -m venv .venv
 ~~~
 
 در macOS و Linux از <code>python3 -m venv .venv</code>، سپس <code>.venv/bin/python -m pip install -r requirements.txt</code> و <code>.venv/bin/python app.py</code> استفاده کنید.
+
+### اجرای آزمون‌ها
+
+پس از نصب وابستگی‌ها، آزمون‌های خودکار را با این دستور اجرا کنید:
+
+~~~powershell
+.venv/Scripts/python.exe -m unittest discover -s tests -v
+~~~
+
+GitHub Actions همین آزمون‌ها را پس از هر push و برای pull request اجرا می‌کند.
 
 ### داده‌ها و تنظیمات
 
