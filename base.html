@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LabManager{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">L</span><span>LabManager<small>مدیریت آزمایشگاه</small></span></a>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">داشبورد</a>
+      <a href="{{ url_for('patients') }}">مراجعان</a>
+      <a href="{{ url_for('samples') }}">نمونه‌ها</a>
+      <a href="{{ url_for('results') }}">نتایج</a>
+    </nav>
+  </header>
+  <main class="page">
+    <div class="notice">نسخهٔ نمایشی LabManager · از اطلاعات ساختگی استفاده شده است</div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="flash-list">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>LabManager · نمونه‌کار آموزشی</footer>
+</body>
+</html>

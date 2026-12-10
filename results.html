@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}نتایج | LabManager{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">تحلیل آزمایش</p><h1>نتایج آزمایش</h1><p class="muted">مقدار نتیجه را با محدودهٔ مرجع مقایسه کن.</p></div></section>
+<section class="split-layout">
+  <form class="panel form-panel" method="post"><h2>ثبت نتیجه</h2><label>نمونه<select name="sample_id" required><option value="">انتخاب نمونه</option>{% for item in samples %}<option value="{{ item.id }}">{{ item.sample_code }} — {{ item.full_name }}</option>{% endfor %}</select></label><label>نام آزمایش<input name="test_name" placeholder="مثلاً هموگلوبین" required></label><div class="form-row"><label>مقدار نتیجه<input type="number" step="any" name="value" placeholder="13.8" required></label><label>واحد<input name="unit" placeholder="g/dL"></label></div><div class="form-row"><label>حد پایین مرجع<input type="number" step="any" name="reference_min" placeholder="اختیاری"></label><label>حد بالای مرجع<input type="number" step="any" name="reference_max" placeholder="اختیاری"></label></div><button class="button primary" type="submit">ثبت نتیجه</button></form>
+  <section class="panel"><div class="panel-heading"><div><h2>فهرست نتایج</h2><p class="muted">وضعیت بر اساس محدودهٔ مرجع واردشده محاسبه می‌شود.</p></div></div>
+    {% if results %}<div class="table-wrap"><table><thead><tr><th>آزمایش</th><th>مراجع</th><th>نمونه</th><th>نتیجه</th><th>محدودهٔ مرجع</th><th>وضعیت</th></tr></thead><tbody>{% for row in results %}<tr><td class="strong">{{ row.test_name }}</td><td>{{ row.full_name }}</td><td><span class="code">{{ row.sample_code }}</span></td><td>{{ row.value }} {{ row.unit }}</td><td>{{ row.reference_min if row.reference_min is not none else '—' }} تا {{ row.reference_max if row.reference_max is not none else '—' }}</td><td><span class="badge {% if result_status(row) != 'طبیعی' %}warning{% else %}success{% endif %}">{{ result_status(row) }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">هنوز نتیجه‌ای ثبت نشده است.</div>{% endif %}
+  </section>
+</section>
+{% endblock %}

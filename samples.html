@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}نمونه‌ها | LabManager{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">گردش کار</p><h1>نمونه‌های آزمایشگاهی</h1><p class="muted">نمونه را به یک مراجع ثبت‌شده وصل کن.</p></div></section>
+<section class="split-layout">
+  <form class="panel form-panel" method="post"><h2>ثبت نمونه</h2><label>کد نمونه<input name="sample_code" placeholder="مثلاً S-1002" required></label><label>مراجع<select name="patient_id" required><option value="">انتخاب مراجع</option>{% for person in patients %}<option value="{{ person.id }}">{{ person.patient_code }} — {{ person.full_name }}</option>{% endfor %}</select></label><label>نوع نمونه<input name="sample_type" placeholder="مثلاً خون" required></label><label>تاریخ نمونه‌گیری<input type="date" name="collected_at"></label><label>وضعیت<select name="status"><option>دریافت‌شده</option><option>در حال انجام</option><option>تکمیل‌شده</option></select></label><button class="button primary" type="submit">ثبت نمونه</button></form>
+  <section class="panel"><div class="panel-heading"><div><h2>فهرست نمونه‌ها</h2><p class="muted">برای ثبت نتیجه، ابتدا یک نمونه بساز.</p></div></div>
+    {% if samples %}<div class="table-wrap"><table><thead><tr><th>کد نمونه</th><th>مراجع</th><th>نوع</th><th>تاریخ</th><th>وضعیت</th></tr></thead><tbody>{% for item in samples %}<tr><td><span class="code">{{ item.sample_code }}</span></td><td>{{ item.full_name }}</td><td>{{ item.sample_type }}</td><td>{{ item.collected_at }}</td><td><span class="badge">{{ item.status }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">هنوز نمونه‌ای ثبت نشده است.</div>{% endif %}
+  </section>
+</section>
+{% endblock %}

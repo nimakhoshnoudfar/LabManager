@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}داشبورد | LabManager{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">نمای کلی</p><h1>داشبورد آزمایشگاه</h1><p class="muted">وضعیت ثبت اطلاعات در یک نگاه</p></div><a class="button primary" href="{{ url_for('samples') }}">＋ ثبت نمونه</a></section>
+<section class="stats">
+  <article class="stat-card"><span class="stat-icon blue">م</span><span class="stat-label">مراجعان</span><strong>{{ patient_count }}</strong><a href="{{ url_for('patients') }}">مشاهدهٔ فهرست ←</a></article>
+  <article class="stat-card"><span class="stat-icon teal">ن</span><span class="stat-label">نمونه‌ها</span><strong>{{ sample_count }}</strong><a href="{{ url_for('samples') }}">مشاهدهٔ فهرست ←</a></article>
+  <article class="stat-card"><span class="stat-icon violet">آ</span><span class="stat-label">نتایج ثبت‌شده</span><strong>{{ result_count }}</strong><a href="{{ url_for('results') }}">مشاهدهٔ فهرست ←</a></article>
+</section>
+<section class="panel"><div class="panel-heading"><div><h2>آخرین نتایج</h2><p class="muted">نتایج تازه ثبت‌شده در آزمایشگاه</p></div><a class="text-link" href="{{ url_for('results') }}">همهٔ نتایج</a></div>
+  {% if recent_results %}<div class="table-wrap"><table><thead><tr><th>آزمایش</th><th>مراجع</th><th>کد نمونه</th><th>نتیجه</th><th>وضعیت</th></tr></thead><tbody>
+    {% for row in recent_results %}<tr><td class="strong">{{ row.test_name }}</td><td>{{ row.full_name }}</td><td><span class="code">{{ row.sample_code }}</span></td><td>{{ row.value }} {{ row.unit }}</td><td><span class="badge {% if result_status(row) != 'طبیعی' %}warning{% else %}success{% endif %}">{{ result_status(row) }}</span></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty">هنوز نتیجه‌ای ثبت نشده است.</div>{% endif %}
+</section>
+<section class="quick-links"><a href="{{ url_for('patients') }}"><span>＋</span><div><strong>ثبت مراجع</strong><small>افزودن اطلاعات نمایشی</small></div></a><a href="{{ url_for('samples') }}"><span>＋</span><div><strong>ثبت نمونه</strong><small>تعریف نمونهٔ آزمایشگاهی</small></div></a><a href="{{ url_for('results') }}"><span>＋</span><div><strong>ثبت نتیجه</strong><small>افزودن نتیجه و محدودهٔ مرجع</small></div></a></section>
+{% endblock %}
