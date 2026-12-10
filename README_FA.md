@@ -1,5 +1,7 @@
 # راهنمای فارسی LabManager
 
+> **وضعیت پروژه:** نسخهٔ اولیهٔ آموزشی؛ در حال توسعه.
+
 [![آزمون‌ها](https://github.com/nimakhoshnoudfar/LabManager/actions/workflows/tests.yml/badge.svg)](https://github.com/nimakhoshnoudfar/LabManager/actions/workflows/tests.yml)
 
 [بخش انگلیسی](README.md#english) | **راهنمای فارسی**
@@ -52,3 +54,4 @@ GitHub Actions همین آزمون‌ها را پس از هر push و برای p
 - برنامه فقط روی <code>127.0.0.1</code> گوش می‌دهد و برای استفادهٔ محلی ساخته شده است.
 - کلید نشست از متغیر محیطی <code>LABMANAGER_SECRET_KEY</code> خوانده می‌شود؛ اگر تنظیم نشده باشد، در هر اجرا کلید تصادفی ساخته می‌شود. برای ماندگاری نشست‌ها آن را در محیط سیستم تنظیم کن و هرگز مقدارش را در مخزن قرار نده.
 - این نسخه برای تمرین و نمونه‌کار است و برای ثبت اطلاعات واقعی پزشکی یا استفادهٔ بالینی طراحی نشده است.
+
