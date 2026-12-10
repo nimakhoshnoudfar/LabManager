@@ -1,42 +1,59 @@
 # LabManager
 
+## English
+
 A small Persian, right-to-left laboratory management demo built with Python, Flask, and SQLite.
 
-نمونه‌ای آموزشی برای مدیریت آزمایشگاه، به زبان فارسی و با چیدمان راست‌چین، ساخته‌شده با Python، Flask و SQLite.
-
-## Features | امکانات
+### Features
 
 - Dashboard with counts and recent results
-  داشبوردی برای نمایش آمار و آخرین نتایج
 - Patient and sample registration
-  ثبت مراجعان و نمونه‌های آزمایشگاهی
 - Lab result entry with reference-range status
-  ثبت نتایج آزمایش و نمایش وضعیت بر اساس محدودهٔ مرجع
 - SQLite storage created automatically on first run
-  پایگاه دادهٔ SQLite در اولین اجرا به‌صورت خودکار ساخته می‌شود
 - Fictional starter records for exploring the app
-  چند دادهٔ کاملاً آزمایشی برای آشنایی با برنامه
 
-## Run on Windows | اجرا در ویندوز
+### Run on Windows
 
 1. Install Python 3.
-   Python 3 را نصب کنید.
 2. Extract the project ZIP.
-   فایل ZIP پروژه را از حالت فشرده خارج کنید.
 3. Double-click run.bat.
-   روی run.bat دوبار کلیک کنید.
 4. On first launch, the script creates a virtual environment and installs Flask. An internet connection is needed for this first setup.
-   در اجرای نخست، برنامه محیط مجازی را می‌سازد و Flask را نصب می‌کند؛ برای این راه‌اندازی اولیه اتصال اینترنت لازم است.
 5. Open http://127.0.0.1:5000 in your browser.
-   نشانی http://127.0.0.1:5000 را در مرورگر باز کنید.
 
 Keep the command window open while using the app. Press Ctrl+C there to stop it.
-هنگام استفاده از برنامه، پنجرهٔ فرمان را باز نگه دارید. برای بستن برنامه، Ctrl+C را در همان پنجره بزنید.
 
-For the full Persian setup guide, see [README_FA.md](README_FA.md).
-برای راهنمای کامل نصب و اجرای فارسی، [README_FA.md](README_FA.md) را ببینید.
-
-## Note | نکته
+### Note
 
 This is a portfolio and learning project. Use the included fictional records; the app is not intended for real patient data or clinical use.
+
+---
+
+## فارسی
+
+### معرفی
+
+LabManager نمونه‌ای آموزشی برای ثبت مراجعان، نمونه‌های آزمایشگاهی و نتایج است. برنامه با Python، Flask و SQLite اجرا می‌شود و رابط آن در مرورگر باز می‌شود.
+
+### امکانات
+
+- داشبورد برای نمایش آمار و آخرین نتایج
+- ثبت مراجعان و نمونه‌های آزمایشگاهی
+- ثبت نتایج آزمایش و نمایش وضعیت بر اساس محدودهٔ مرجع
+- ساخت خودکار پایگاه دادهٔ SQLite در اولین اجرا
+- چند دادهٔ کاملاً آزمایشی برای آشنایی با برنامه
+
+### نصب و اجرا در ویندوز
+
+1. Python 3 را نصب کنید.
+2. فایل ZIP پروژه را از حالت فشرده خارج کنید.
+3. روی run.bat دوبار کلیک کنید.
+4. در اجرای نخست، برنامه محیط مجازی را می‌سازد و Flask را نصب می‌کند؛ برای این راه‌اندازی اولیه اتصال اینترنت لازم است.
+5. نشانی http://127.0.0.1:5000 را در مرورگر باز کنید.
+
+هنگام استفاده از برنامه، پنجرهٔ فرمان را باز نگه دارید. برای بستن برنامه، Ctrl+C را در همان پنجره بزنید.
+
+### نکته
+
 این پروژه برای یادگیری و نمونه‌کار است. از داده‌های آزمایشی همراه برنامه استفاده کنید؛ برنامه برای اطلاعات واقعی بیماران یا کاربرد بالینی طراحی نشده است.
+
+برای راهنمای کامل‌تر نصب و اجرا، [README_FA.md](README_FA.md) را ببینید.
