@@ -10,6 +10,10 @@
 
 LabManager is a small educational laboratory-management demo with a Persian right-to-left interface, built with Python, Flask, and SQLite.
 
+### Preview
+
+![LabManager Persian RTL dashboard](https://github.com/user-attachments/assets/5b3906cc-8c47-41a6-a1d1-cdc3419b7d65)
+
 ### Features
 
 - Dashboard with counts and recent results
@@ -71,6 +75,8 @@ Planned improvements are tracked in [ROADMAP.md](ROADMAP.md); the Persian versio
 ### معرفی
 
 LabManager نمونه‌ای آموزشی برای ثبت مراجعان، نمونه‌های آزمایشگاهی و نتایج است. برنامه با Python، Flask و SQLite ساخته شده و رابط فارسی آن راست‌به‌چپ است.
+
+![پیشخوان فارسی LabManager](https://github.com/user-attachments/assets/5b3906cc-8c47-41a6-a1d1-cdc3419b7d65)
 
 ### امکانات
 
