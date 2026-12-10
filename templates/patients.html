@@ -3,9 +3,9 @@
 {% block content %}
 <section class="page-heading"><div><p class="eyebrow">اطلاعات پایه</p><h1>مراجعان</h1><p class="muted">مراجعان نمونه را ثبت و جست‌وجو کن.</p></div></section>
 <section class="split-layout">
-  <form class="panel form-panel" method="post"><h2>ثبت مراجع جدید</h2><label>کد مراجع<input name="patient_code" placeholder="مثلاً P-1003" required></label><label>نام نمایشی<input name="full_name" placeholder="مثلاً نمونهٔ آزمایشی سه" required></label><button class="button primary" type="submit">ثبت مراجع</button></form>
-  <section class="panel"><div class="panel-heading"><h2>فهرست مراجعان</h2><form class="search" method="get"><input name="q" value="{{ query }}" placeholder="جست‌وجو با کد یا نام"><button class="button secondary">جست‌وجو</button></form></div>
-    {% if patients %}<div class="table-wrap"><table><thead><tr><th>کد</th><th>نام نمایشی</th><th>تاریخ ثبت</th></tr></thead><tbody>{% for person in patients %}<tr><td><span class="code">{{ person.patient_code }}</span></td><td class="strong">{{ person.full_name }}</td><td>{{ person.created_at }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">مراجعی برای نمایش پیدا نشد.</div>{% endif %}
+  <form class="panel form-panel" method="post"><h2>ثبت مراجع جدید</h2><label>کد مراجع<input name="patient_code" dir="ltr" placeholder="مثلاً P-1003" required></label><label>نام نمایشی<input name="full_name" dir="auto" placeholder="مثلاً نمونهٔ آزمایشی سه" required></label><button class="button primary" type="submit">ثبت مراجع</button></form>
+  <section class="panel"><div class="panel-heading"><h2>فهرست مراجعان</h2><form class="search" method="get"><input name="q" dir="auto" value="{{ query }}" placeholder="جست‌وجو با کد یا نام"><button class="button secondary">جست‌وجو</button></form></div>
+    {% if patients %}<div class="table-wrap"><table><thead><tr><th>کد</th><th>نام نمایشی</th><th>تاریخ ثبت</th></tr></thead><tbody>{% for person in patients %}<tr><td><span class="code" dir="ltr">{{ person.patient_code }}</span></td><td class="strong" dir="auto">{{ person.full_name }}</td><td dir="ltr">{{ person.created_at }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">مراجعی برای نمایش پیدا نشد.</div>{% endif %}
   </section>
 </section>
 {% endblock %}
