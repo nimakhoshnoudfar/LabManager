@@ -1,5 +1,7 @@
 from datetime import date
 from pathlib import Path
+import os
+import secrets
 import sqlite3
 
 from flask import Flask, flash, redirect, render_template, request, url_for
@@ -10,7 +12,7 @@ INSTANCE_DIR.mkdir(exist_ok=True)
 DATABASE = INSTANCE_DIR / "labmanager.sqlite3"
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "labmanager-local-demo-key"
+app.config["SECRET_KEY"] = os.environ.get("LABMANAGER_SECRET_KEY") or secrets.token_hex(32)
 
 
 def get_db():
