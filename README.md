@@ -1,8 +1,10 @@
 # LabManager
 
+**English | [فارسی](#فارسی) | [راهنمای فارسی کامل](README_FA.md)**
+
 ## English
 
-A small Persian, right-to-left laboratory management demo built with Python, Flask, and SQLite.
+LabManager is a small educational laboratory-management demo with a Persian right-to-left interface, built with Python, Flask, and SQLite.
 
 ### Features
 
@@ -12,19 +14,33 @@ A small Persian, right-to-left laboratory management demo built with Python, Fla
 - SQLite storage created automatically on first run
 - Fictional starter records for exploring the app
 
-### Run on Windows
+### Quick start on Windows
 
-1. Install Python 3.
-2. Extract the project ZIP.
-3. Double-click run.bat.
-4. On first launch, the script creates a virtual environment and installs Flask. An internet connection is needed for this first setup.
-5. Open http://127.0.0.1:5000 in your browser.
+1. Install Python 3 and extract the ZIP.
+2. Double-click <code>run.bat</code>. On first launch, it creates a virtual environment and installs Flask, so an internet connection is needed.
+3. Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
 
-Keep the command window open while using the app. Press Ctrl+C there to stop it.
+Keep the command window open while using the app. Press <code>Ctrl+C</code> there to stop it.
+
+To start it from PowerShell instead:
+
+~~~powershell
+py -3 -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe app.py
+~~~
+
+On macOS or Linux, use <code>python3 -m venv .venv</code>, then <code>.venv/bin/python -m pip install -r requirements.txt</code> and <code>.venv/bin/python app.py</code>.
+
+### Data and configuration
+
+- The SQLite database is stored at <code>instance/labmanager.sqlite3</code>.
+- The app listens only on <code>127.0.0.1</code> and is intended for local learning and portfolio demos.
+- <code>LABMANAGER_SECRET_KEY</code> is optional. If unset, a random key is generated at startup. Set it in the environment if sessions should remain valid across restarts; never commit its value.
 
 ### Note
 
-Language direction follows the language: English content is left-to-right (LTR), while the Persian interface and Persian text are right-to-left (RTL).
+Language direction follows the language: English content and technical values are left-to-right (LTR), while Persian interface text is right-to-left (RTL). Mixed-language fields use automatic direction where appropriate.
 
 This is a portfolio and learning project. Use the included fictional records; the app is not intended for real patient data or clinical use.
 
@@ -34,7 +50,7 @@ This is a portfolio and learning project. Use the included fictional records; th
 
 ### معرفی
 
-LabManager نمونه‌ای آموزشی برای ثبت مراجعان، نمونه‌های آزمایشگاهی و نتایج است. برنامه با Python، Flask و SQLite اجرا می‌شود و رابط آن در مرورگر باز می‌شود.
+LabManager نمونه‌ای آموزشی برای ثبت مراجعان، نمونه‌های آزمایشگاهی و نتایج است. برنامه با Python، Flask و SQLite ساخته شده و رابط فارسی آن راست‌به‌چپ است.
 
 ### امکانات
 
@@ -44,19 +60,33 @@ LabManager نمونه‌ای آموزشی برای ثبت مراجعان، نم�
 - ساخت خودکار پایگاه دادهٔ SQLite در اولین اجرا
 - چند دادهٔ کاملاً آزمایشی برای آشنایی با برنامه
 
-### نصب و اجرا در ویندوز
+### شروع سریع در ویندوز
 
-1. Python 3 را نصب کنید.
-2. فایل ZIP پروژه را از حالت فشرده خارج کنید.
-3. روی run.bat دوبار کلیک کنید.
-4. در اجرای نخست، برنامه محیط مجازی را می‌سازد و Flask را نصب می‌کند؛ برای این راه‌اندازی اولیه اتصال اینترنت لازم است.
-5. نشانی http://127.0.0.1:5000 را در مرورگر باز کنید.
+1. Python 3 را نصب و فایل ZIP را استخراج کنید.
+2. روی <code>run.bat</code> دوبار کلیک کنید. در اجرای نخست، برنامه محیط مجازی را می‌سازد و Flask را نصب می‌کند؛ برای این مرحله اینترنت لازم است.
+3. نشانی [http://127.0.0.1:5000](http://127.0.0.1:5000) را در مرورگر باز کنید.
 
-هنگام استفاده از برنامه، پنجرهٔ فرمان را باز نگه دارید. برای بستن برنامه، Ctrl+C را در همان پنجره بزنید.
+هنگام استفاده از برنامه، پنجرهٔ فرمان را باز نگه دارید. برای بستن برنامه، <code>Ctrl+C</code> را در همان پنجره بزنید.
+
+برای اجرای دستی از PowerShell:
+
+~~~powershell
+py -3 -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe app.py
+~~~
+
+در macOS و Linux از <code>python3 -m venv .venv</code>، سپس <code>.venv/bin/python -m pip install -r requirements.txt</code> و <code>.venv/bin/python app.py</code> استفاده کنید.
+
+### داده‌ها و تنظیمات
+
+- پایگاه دادهٔ SQLite در مسیر <code>instance/labmanager.sqlite3</code> ذخیره می‌شود.
+- برنامه فقط روی <code>127.0.0.1</code> گوش می‌دهد و برای یادگیری و نمونه‌کار محلی ساخته شده است.
+- متغیر محیطی <code>LABMANAGER_SECRET_KEY</code> اختیاری است. اگر تنظیم نشود، برنامه هنگام اجرا یک کلید تصادفی می‌سازد. برای ماندگاری نشست‌ها پس از راه‌اندازی مجدد، آن را در محیط سیستم تنظیم کنید؛ مقدار کلید را در GitHub قرار ندهید.
 
 ### نکته
 
-جهت نوشتار بر اساس زبان تنظیم شده است: متن انگلیسی چپ‌به‌راست (LTR) است و رابط و متن فارسی راست‌به‌چپ (RTL) نمایش داده می‌شود.
+جهت نوشتار بر اساس زبان تنظیم شده است: متن و مقادیر فنی انگلیسی چپ‌به‌راست (LTR) هستند و رابط فارسی راست‌به‌چپ (RTL) نمایش داده می‌شود. جهت فیلدهای ترکیبی در صورت مناسب بودن، خودکار تشخیص داده می‌شود.
 
 این پروژه برای یادگیری و نمونه‌کار است. از داده‌های آزمایشی همراه برنامه استفاده کنید؛ برنامه برای اطلاعات واقعی بیماران یا کاربرد بالینی طراحی نشده است.
 
