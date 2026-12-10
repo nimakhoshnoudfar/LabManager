@@ -1,5 +1,7 @@
 # LabManager
 
+> **Project status:** Initial educational prototype; actively being refined.
+
 [![Tests](https://github.com/nimakhoshnoudfar/LabManager/actions/workflows/tests.yml/badge.svg)](https://github.com/nimakhoshnoudfar/LabManager/actions/workflows/tests.yml)
 
 **English | [فارسی](#فارسی) | [راهنمای فارسی کامل](README_FA.md)**
@@ -60,6 +62,8 @@ This is a portfolio and learning project. Use the included fictional records; th
 
 ## فارسی
 
+> **وضعیت پروژه:** نسخهٔ اولیهٔ آموزشی؛ در حال توسعه.
+
 ### معرفی
 
 LabManager نمونه‌ای آموزشی برای ثبت مراجعان، نمونه‌های آزمایشگاهی و نتایج است. برنامه با Python، Flask و SQLite ساخته شده و رابط فارسی آن راست‌به‌چپ است.
@@ -113,3 +117,4 @@ GitHub Actions همین آزمون‌ها را پس از هر push و برای p
 این پروژه برای یادگیری و نمونه‌کار است. از داده‌های آزمایشی همراه برنامه استفاده کنید؛ برنامه برای اطلاعات واقعی بیماران یا کاربرد بالینی طراحی نشده است.
 
 برای راهنمای کامل‌تر نصب و اجرا، [README_FA.md](README_FA.md) را ببینید.
+
