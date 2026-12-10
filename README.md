@@ -24,6 +24,8 @@ Keep the command window open while using the app. Press Ctrl+C there to stop it.
 
 ### Note
 
+Language direction follows the language: English content is left-to-right (LTR), while the Persian interface and Persian text are right-to-left (RTL).
+
 This is a portfolio and learning project. Use the included fictional records; the app is not intended for real patient data or clinical use.
 
 ---
@@ -53,6 +55,8 @@ LabManager نمونه‌ای آموزشی برای ثبت مراجعان، نم�
 هنگام استفاده از برنامه، پنجرهٔ فرمان را باز نگه دارید. برای بستن برنامه، Ctrl+C را در همان پنجره بزنید.
 
 ### نکته
+
+جهت نوشتار بر اساس زبان تنظیم شده است: متن انگلیسی چپ‌به‌راست (LTR) است و رابط و متن فارسی راست‌به‌چپ (RTL) نمایش داده می‌شود.
 
 این پروژه برای یادگیری و نمونه‌کار است. از داده‌های آزمایشی همراه برنامه استفاده کنید؛ برنامه برای اطلاعات واقعی بیماران یا کاربرد بالینی طراحی نشده است.
 
