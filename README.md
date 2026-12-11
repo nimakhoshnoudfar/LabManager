@@ -19,6 +19,7 @@ LabManager is a small educational laboratory-management demo with a Persian righ
 - Dashboard with counts and recent results
 - Patient and sample registration
 - Lab result entry with reference-range status
+- Persian AI assistant powered by a local Ollama model, with read-only lab data tools
 - SQLite storage created automatically on first run
 - Fictional starter records for exploring the app
 
@@ -39,6 +40,16 @@ py -3 -m venv .venv
 ~~~
 
 On macOS or Linux, use <code>python3 -m venv .venv</code>, then <code>.venv/bin/python -m pip install -r requirements.txt</code> and <code>.venv/bin/python app.py</code>.
+
+### Local AI assistant
+
+The assistant uses Ollama on the same machine; it does not send questions or lab data to an external AI service. Install Ollama, then download the default model and start the Ollama service:
+
+~~~sh
+ollama pull qwen2.5:7b
+~~~
+
+Ollama normally starts its local service automatically. If needed, start it with <code>ollama serve</code> in a separate terminal, then run LabManager. The assistant uses <code>http://127.0.0.1:11434</code> and the <code>qwen2.5:7b</code> model by default. Override these with <code>LABMANAGER_OLLAMA_URL</code> (loopback only) and <code>LABMANAGER_OLLAMA_MODEL</code>. Questions are answered by a language model that can call narrowly scoped, read-only tools for lab statistics, pending samples, out-of-range results, and lookups. The assistant cannot change records and is not for clinical decisions. The app itself remains usable when Ollama is unavailable; assistant requests show an availability error.
 
 ### Run tests
 

@@ -6,6 +6,8 @@ import sqlite3
 
 from flask import Flask, flash, g, redirect, render_template, request, url_for
 
+from lab_agent import AgentUnavailable, answer_question
+
 BASE_DIR = Path(__file__).resolve().parent
 INSTANCE_DIR = BASE_DIR / "instance"
 INSTANCE_DIR.mkdir(exist_ok=True)
@@ -29,6 +31,27 @@ def close_db(error=None):
     db = g.pop("db", None)
     if db is not None:
         db.close()
+
+
+@app.route("/assistant", methods=["GET", "POST"])
+def assistant():
+    question = ""
+    answer = ""
+    agent_error = False
+    if request.method == "POST":
+        question = request.form.get("question", "").strip()
+        try:
+            answer = answer_question(get_db(), question)
+        except AgentUnavailable as error:
+            app.logger.warning("Local assistant unavailable: %s", error)
+            answer = (
+                "مدل محلی در دسترس نیست. Ollama را اجرا و مدل تنظیم‌شده را "
+                "دانلود کن؛ راه‌اندازی در README توضیح داده شده است."
+            )
+            agent_error = True
+    return render_template(
+        "assistant.html", question=question, answer=answer, agent_error=agent_error
+    )
 
 
 def initialize_database():
