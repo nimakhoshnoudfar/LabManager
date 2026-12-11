@@ -15,13 +15,13 @@
     <button class="button primary" type="submit">پرسیدن</button>
   </form>
   {% if answer %}
-  <div class="agent-answer" role="status" aria-live="polite">
+  <div class="agent-answer{% if agent_error %} flash error{% endif %}" role="status" aria-live="polite">
     <h2>پاسخ دستیار</h2>
     <p dir="auto">{{ answer }}</p>
   </div>
   {% endif %}
-  <p class="muted">حریم خصوصی: پرسش فقط در همین برنامه و روی پایگاه‌دادهٔ محلی پردازش می‌شود؛
-    به سرویس هوش مصنوعی بیرونی فرستاده نمی‌شود.</p>
+  <p class="muted">پرسش و داده‌ها با مدل محلی Ollama پردازش می‌شوند و به سرویس بیرونی
+    فرستاده نمی‌شوند. ابزارهای ایجنت فقط‌خواندنی هستند.</p>
   <p class="notice">این دستیار ابزار مدیریت گردش کار است، نه ابزار تشخیص یا توصیهٔ پزشکی.
     محدودهٔ مرجع به‌تنهایی تفسیر پزشکی محسوب نمی‌شود.</p>
 </section>
