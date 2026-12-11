@@ -10,6 +10,11 @@
 </section>
 <section class="panel form-panel">
   <form method="post">
+    <label for="provider">مدل هوش مصنوعی</label>
+    <select id="provider" name="provider">
+      <option value="ollama"{% if provider == "ollama" %} selected{% endif %}>محلی و خصوصی (Ollama)</option>
+      <option value="openrouter"{% if provider == "openrouter" %} selected{% endif %}>OpenRouter (ارسال داده به سرویس بیرونی)</option>
+    </select>
     <label for="question">پرسش شما</label>
     <textarea id="question" name="question" rows="3" dir="auto" maxlength="500" required>{{ question }}</textarea>
     <button class="button primary" type="submit">پرسیدن</button>
@@ -20,8 +25,9 @@
     <p dir="auto">{{ answer }}</p>
   </div>
   {% endif %}
-  <p class="muted">پرسش و داده‌ها با مدل محلی Ollama پردازش می‌شوند و به سرویس بیرونی
-    فرستاده نمی‌شوند. ابزارهای ایجنت فقط‌خواندنی هستند.</p>
+  <p class="muted">Ollama پرسش‌ها و داده‌ها را روی همین دستگاه پردازش می‌کند. با انتخاب
+    OpenRouter، پرسش و داده‌هایی که ایجنت برای پاسخ واکشی می‌کند به سرویس بیرونی ارسال
+    می‌شوند. ابزارهای ایجنت فقط‌خواندنی هستند.</p>
   <p class="notice">این دستیار ابزار مدیریت گردش کار است، نه ابزار تشخیص یا توصیهٔ پزشکی.
     محدودهٔ مرجع به‌تنهایی تفسیر پزشکی محسوب نمی‌شود.</p>
 </section>

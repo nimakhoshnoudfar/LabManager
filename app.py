@@ -6,7 +6,7 @@ import sqlite3
 
 from flask import Flask, flash, g, redirect, render_template, request, url_for
 
-from lab_agent import AgentUnavailable, answer_question
+from lab_agent import AgentUnavailable, answer_question, default_provider
 
 BASE_DIR = Path(__file__).resolve().parent
 INSTANCE_DIR = BASE_DIR / "instance"
@@ -38,19 +38,32 @@ def assistant():
     question = ""
     answer = ""
     agent_error = False
+    provider = default_provider()
     if request.method == "POST":
         question = request.form.get("question", "").strip()
+        provider = request.form.get("provider", provider)
         try:
-            answer = answer_question(get_db(), question)
+            answer = answer_question(get_db(), question, provider=provider)
         except AgentUnavailable as error:
-            app.logger.warning("Local assistant unavailable: %s", error)
-            answer = (
-                "مدل محلی در دسترس نیست. Ollama را اجرا و مدل تنظیم‌شده را "
-                "دانلود کن؛ راه‌اندازی در README توضیح داده شده است."
-            )
+            app.logger.warning("Assistant unavailable: %s", error)
+            if provider == "openrouter":
+                answer = "OpenRouter در دسترس نیست؛ کلید API و اتصال اینترنت را بررسی کن."
+            else:
+                answer = (
+                    "مدل محلی در دسترس نیست. Ollama را اجرا و مدل تنظیم‌شده را "
+                    "دانلود کن؛ راه‌اندازی در README توضیح داده شده است."
+                )
             agent_error = True
+    if provider not in ("ollama", "openrouter"):
+        provider = default_provider()
+        answer = "ارائه‌دهندهٔ انتخاب‌شده معتبر نیست."
+        agent_error = True
     return render_template(
-        "assistant.html", question=question, answer=answer, agent_error=agent_error
+        "assistant.html",
+        question=question,
+        answer=answer,
+        agent_error=agent_error,
+        provider=provider,
     )
 
 
