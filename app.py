@@ -6,6 +6,8 @@ import sqlite3
 
 from flask import Flask, flash, g, redirect, render_template, request, url_for
 
+from lab_agent import answer_question
+
 BASE_DIR = Path(__file__).resolve().parent
 INSTANCE_DIR = BASE_DIR / "instance"
 INSTANCE_DIR.mkdir(exist_ok=True)
@@ -29,6 +31,19 @@ def close_db(error=None):
     db = g.pop("db", None)
     if db is not None:
         db.close()
+
+
+@app.route("/assistant", methods=["GET", "POST"])
+def assistant():
+    question = ""
+    answer = ""
+    if request.method == "POST":
+        question = request.form.get("question", "").strip()
+        if len(question) > 500:
+            answer = "پرسش باید حداکثر ۵۰۰ نویسه باشد."
+        else:
+            answer = answer_question(get_db(), question)
+    return render_template("assistant.html", question=question, answer=answer)
 
 
 def initialize_database():
