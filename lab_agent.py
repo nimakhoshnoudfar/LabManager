@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 
 
 class AgentUnavailable(RuntimeError):
-    """The local language model could not complete a request."""
+    """A configured language model could not complete a request."""
 
 
 SYSTEM_PROMPT = """تو دستیار داخلی LabManager هستی. فارسی و روشن پاسخ بده.
@@ -69,6 +69,13 @@ TOOLS = [
     },
 ]
 
+OPENROUTER_MODEL = "nvidia/nemotron-3-ultra-550b-a55b"
+
+
+def default_provider():
+    provider = os.environ.get("LABMANAGER_AI_PROVIDER", "ollama").strip().lower()
+    return provider if provider in ("ollama", "openrouter") else "ollama"
+
 
 def _local_chat_url():
     base_url = os.environ.get(
@@ -84,6 +91,70 @@ def _local_chat_url():
     if not is_loopback or parsed.username or parsed.password:
         raise AgentUnavailable("برای حفظ حریم خصوصی، فقط Ollama روی همین دستگاه مجاز است.")
     return base_url + "/api/chat"
+
+
+def _provider_config(provider):
+    if provider == "ollama":
+        model = os.environ.get("LABMANAGER_OLLAMA_MODEL", "qwen2.5:7b").strip()
+        if not model or model.endswith((":cloud", "-cloud")):
+            raise AgentUnavailable("یک مدل محلی Ollama معتبر تنظیم نشده است.")
+        return (
+            model,
+            _local_chat_url(),
+            {"Content-Type": "application/json"},
+            "ollama",
+        )
+    if provider == "openrouter":
+        api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+        if not api_key or api_key == "sk-or-v1-...":
+            raise AgentUnavailable(
+                "کلید OpenRouter تنظیم نشده است؛ متغیر OPENROUTER_API_KEY را "
+                "در محیط سیستم تنظیم کن."
+            )
+        return (
+            OPENROUTER_MODEL,
+            "https://openrouter.ai/api/v1/chat/completions",
+            {
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            "openrouter",
+        )
+    raise AgentUnavailable("ارائه‌دهندهٔ هوش مصنوعی انتخاب‌شده معتبر نیست.")
+
+
+def _request_payload(provider, model, messages):
+    if provider == "ollama":
+        return {
+            "model": model,
+            "messages": messages,
+            "tools": TOOLS,
+            "stream": False,
+            "options": {"temperature": 0.2, "num_predict": 500},
+        }
+    return {
+        "model": model,
+        "messages": messages,
+        "tools": TOOLS,
+        "tool_choice": "auto",
+        "stream": False,
+        "temperature": 0.2,
+        "max_tokens": 500,
+    }
+
+
+def _response_message(result, provider):
+    if provider == "ollama":
+        if not isinstance(result, dict) or not isinstance(result.get("message"), dict):
+            raise AgentUnavailable("پاسخ مدل محلی معتبر نبود.")
+        return result["message"]
+    try:
+        message = result["choices"][0]["message"]
+    except (KeyError, IndexError, TypeError):
+        raise AgentUnavailable("پاسخ OpenRouter معتبر نبود.") from None
+    if not isinstance(message, dict):
+        raise AgentUnavailable("پاسخ OpenRouter معتبر نبود.")
+    return message
 
 
 def _rows(db, query, parameters=()):
@@ -172,36 +243,26 @@ def _execute_tool(db, name, arguments):
     raise ValueError("ابزار درخواستی مجاز نیست.")
 
 
-def answer_question(db, question):
-    """Run a local Ollama model with bounded, read-only lab data tools."""
+def answer_question(db, question, provider="ollama"):
+    """Run a configured model with bounded, read-only lab data tools."""
     question = question.strip()
     if not question:
         return "لطفاً پرسشت را بنویس."
     if len(question) > 500:
         return "پرسش باید حداکثر ۵۰۰ نویسه باشد."
 
-    model = os.environ.get("LABMANAGER_OLLAMA_MODEL", "qwen2.5:7b").strip()
-    if not model or model.endswith((":cloud", "-cloud")):
-        raise AgentUnavailable("یک مدل محلی Ollama معتبر تنظیم نشده است.")
+    model, endpoint, headers, provider = _provider_config(provider)
 
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": question},
     ]
     for _ in range(5):
-        payload = json.dumps(
-            {
-                "model": model,
-                "messages": messages,
-                "tools": TOOLS,
-                "stream": False,
-                "options": {"temperature": 0.2, "num_predict": 500},
-            }
-        ).encode("utf-8")
+        payload = json.dumps(_request_payload(provider, model, messages)).encode("utf-8")
         request = Request(
-            _local_chat_url(),
+            endpoint,
             data=payload,
-            headers={"Content-Type": "application/json"},
+            headers=headers,
             method="POST",
         )
         try:
@@ -209,13 +270,11 @@ def answer_question(db, question):
                 result = json.loads(response.read().decode("utf-8"))
         except (URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError) as error:
             raise AgentUnavailable(
-                "به مدل محلی Ollama وصل نشدم. مطمئن شو Ollama اجراست و مدل "
-                f"«{model}» دانلود شده است. جزئیات: {error}"
+                f"در ارتباط با {provider} خطا رخ داد. تنظیمات و دسترسی سرویس را "
+                f"بررسی کن. جزئیات: {error}"
             ) from error
 
-        if not isinstance(result, dict) or not isinstance(result.get("message"), dict):
-            raise AgentUnavailable("پاسخ مدل محلی معتبر نبود.")
-        message = result["message"]
+        message = _response_message(result, provider)
         messages.append(message)
         tool_calls = message.get("tool_calls") or []
         if not isinstance(tool_calls, list):
@@ -234,18 +293,28 @@ def answer_question(db, question):
             if not isinstance(function, dict):
                 function = {}
             name = function.get("name")
+            arguments = function.get("arguments", {})
+            if isinstance(arguments, str):
+                try:
+                    arguments = json.loads(arguments)
+                except json.JSONDecodeError:
+                    arguments = None
             try:
                 if not isinstance(name, str):
                     raise ValueError("نام ابزار معتبر نیست.")
-                tool_result = _execute_tool(db, name, function.get("arguments", {}))
+                tool_result = _execute_tool(db, name, arguments)
             except (AttributeError, TypeError, ValueError) as error:
                 tool_result = {"error": str(error)}
-            messages.append(
-                {
-                    "role": "tool",
-                    "tool_name": name if isinstance(name, str) else "",
-                    "content": json.dumps(tool_result, ensure_ascii=False),
-                }
-            )
+            tool_message = {
+                "role": "tool",
+                "content": json.dumps(tool_result, ensure_ascii=False),
+            }
+            if provider == "ollama":
+                tool_message["tool_name"] = name if isinstance(name, str) else ""
+            else:
+                tool_message["tool_call_id"] = (
+                    call.get("id", "") if isinstance(call, dict) else ""
+                )
+            messages.append(tool_message)
 
     raise AgentUnavailable("ایجنت پس از چند مرحله به پاسخ نهایی نرسید.")

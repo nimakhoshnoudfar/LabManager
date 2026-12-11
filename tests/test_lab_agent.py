@@ -98,6 +98,71 @@ class LabAgentTests(unittest.TestCase):
         self.assertEqual(tool_message["tool_name"], "get_lab_overview")
         self.assertIn('"patients": 1', tool_message["content"])
 
+    def test_openrouter_tool_call_uses_chat_completions_protocol(self):
+        responses = [
+            OllamaResponse(
+                {
+                    "choices": [
+                        {
+                            "message": {
+                                "role": "assistant",
+                                "tool_calls": [
+                                    {
+                                        "id": "call_123",
+                                        "type": "function",
+                                        "function": {
+                                            "name": "lookup_sample",
+                                            "arguments": '{"sample_code":"S-1001"}',
+                                        },
+                                    }
+                                ],
+                            }
+                        }
+                    ]
+                }
+            ),
+            OllamaResponse(
+                {
+                    "choices": [
+                        {
+                            "message": {
+                                "role": "assistant",
+                                "content": "نمونه در حال انجام است.",
+                            }
+                        }
+                    ]
+                }
+            ),
+        ]
+        with patch.dict(
+            os.environ,
+            {"OPENROUTER_API_KEY": "test-key", "LABMANAGER_AI_PROVIDER": "openrouter"},
+        ), patch("lab_agent.urlopen", side_effect=responses) as openrouter:
+            answer = answer_question(
+                self.db, "وضعیت نمونه S-1001 چیست؟", provider="openrouter"
+            )
+
+        self.assertEqual(answer, "نمونه در حال انجام است.")
+        first_request = openrouter.call_args_list[0].args[0]
+        self.assertEqual(
+            first_request.full_url,
+            "https://openrouter.ai/api/v1/chat/completions",
+        )
+        self.assertEqual(first_request.get_header("Authorization"), "Bearer test-key")
+        first_payload = json.loads(first_request.data)
+        self.assertEqual(first_payload["model"], "nvidia/nemotron-3-ultra-550b-a55b")
+        self.assertEqual(first_payload["tool_choice"], "auto")
+        self.assertNotIn("test-key", first_request.data.decode("utf-8"))
+        follow_up = json.loads(openrouter.call_args_list[1].args[0].data)
+        self.assertEqual(follow_up["messages"][-1]["tool_call_id"], "call_123")
+        self.assertIn("در حال انجام", follow_up["messages"][-1]["content"])
+
+    def test_openrouter_requires_api_key_without_network_request(self):
+        with patch.dict(os.environ, {}, clear=True), patch("lab_agent.urlopen") as openrouter:
+            with self.assertRaises(AgentUnavailable):
+                answer_question(self.db, "سلام", provider="openrouter")
+        openrouter.assert_not_called()
+
     def test_sample_lookup_uses_bound_code_and_returns_results(self):
         result = _execute_tool(self.db, "lookup_sample", {"sample_code": "s-1001"})
         self.assertTrue(result["found"])
